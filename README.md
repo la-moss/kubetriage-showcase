@@ -175,31 +175,30 @@ Pure-support removal and mixed-information removal are distinct:
 These results describe behaviour on governed controlled corpora. Real-incident
 performance is being evaluated separately.
 
-### Real-incident validation
+## Real-incident validation
 
-KubeTriage is now in its real-incident validation programme.
+The evaluation results above describe **governed controlled corpora** —
+reviewed replay sessions, adversarial mutations, and declared metamorphic
+transformations. They are not real-incident performance. **Real-world
+diagnostic reliability has not been established.**
 
-The diagnostic baseline is frozen. The blind V2 analysis methodology is also
-frozen before any results are produced. Support-blind acquisition remains open
-while ground truth, representability, and the evaluation cohort have not yet
-been created.
-
-Freezing the diagnostic system and evaluation method before results are produced
-reduces the opportunity to change either in response to the eventual outcome.
+KubeTriage is in a real-incident validation programme. The diagnostic baseline
+and the blind analysis methodology are both frozen before any results are
+produced, so that neither the system nor the evaluation method can be changed
+in response to the outcome.
 
 | Stage | State |
 | --- | --- |
 | Diagnostic baseline | Frozen |
-| Real-incident acquisition | Open |
-| V2 methodology | Frozen |
+| Analysis methodology | Frozen |
+| Real-incident acquisition | Open, under a frozen protocol |
 | Ground truth | Not started |
 | Representability | Not started |
 | Evaluation cohort | Not created |
-| V2 execution | Not started |
+| Evaluation execution | Not started |
 
-Frozen V2 methodology identity: 35136 bytes, SHA-256
+Frozen methodology identity: 35136 bytes, SHA-256
 `9a1f15dc0347d0bc7aecf0bf082e5029ea23e1426fd0405baf4e4a483ba5fb67`.
-Earliest Traversal-2 eligibility is `2026-08-31T00:00:00Z`.
 
 ## Architecture
 
