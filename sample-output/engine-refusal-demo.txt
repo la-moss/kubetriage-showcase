@@ -1,3 +1,4 @@
+Excerpt of engine output: one sentence describing a local override was removed for publication, marked […].
 ============================================================
   KubeTriage Refusal
 ============================================================
@@ -6,7 +7,7 @@
   corpus:              golden
   refused:             true
   refusal_reason:      context_guard
-  explanation:         Kubernetes context 'prod-cluster' is not the required 'kind-kubetriage' context.
+  explanation:         Kubernetes context 'prod-cluster' is not the required 'kind-kubetriage' context. […]
 
   safety notes:
     ✓ refusal is terminal — no diagnostic loop continues after refusal
