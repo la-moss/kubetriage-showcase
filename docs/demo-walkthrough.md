@@ -40,7 +40,8 @@ KubeTriage refuses a request targeting a non-safe cluster context. Refusal is te
 **Talking points:**
 - Safety enforced in code, not prompts
 - Refusal is successful safety behaviour
-- Context guard requires the dedicated lab context (`kind-kubetriage`) unless an explicit unsafe override is provided
+- Context guard requires the dedicated lab context (`kind-kubetriage`)
+- Requests against other cluster contexts are refused
 
 ---
 

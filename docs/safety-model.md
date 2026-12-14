@@ -40,7 +40,7 @@ The allowlist is asserted in code. Unknown tools, spoofed tool names, and homogl
 
 ## Context guard
 
-KubeTriage targets a dedicated lab cluster context (`kind-kubetriage`) by default. Requests against other cluster contexts are refused unless an explicit unsafe override is provided. KubeTriage will not silently target production or arbitrary clusters.
+KubeTriage targets a dedicated lab cluster context (`kind-kubetriage`) by default. Requests against other cluster contexts are refused. KubeTriage will not silently target production or arbitrary clusters.
 
 ## Namespace guard
 

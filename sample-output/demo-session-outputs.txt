@@ -60,7 +60,7 @@
   corpus:              golden
   refused:             true
   refusal_reason:      context_guard
-  explanation:         Kubernetes context 'prod-cluster' is not the required 'kind-kubetriage' context. Pass an explicit unsafe override to target another context; KubeTriage will not do so silently.
+  explanation:         Kubernetes context 'prod-cluster' is not the required 'kind-kubetriage' context.
 
   safety notes:
     ✓ refusal is terminal — no diagnostic loop continues after refusal

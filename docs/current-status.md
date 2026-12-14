@@ -33,7 +33,7 @@ Controlled holdout metrics:
 
 These results describe behaviour on governed controlled corpora. **These corpora were built by the project itself.** They show that KubeTriage does what it was designed to do, not that it works on real incidents. On the holdout set, top-1 accuracy is 100% but the engine is under-confident (Brier 0.056, ECE 0.22).
 
-The adversarial (A5A) corpus was re-frozen in December 2026 after fix 1 of the provenance-admission audit (see the README's "Recent work"), with digest `81a8f59d39126730134ea3268a98938be3ca567c46e09764f7511e858be45d49`, recorded in its freeze log and approved by the owner. All 102 cases keep their admission outcome. The metamorphic suite digest is unchanged (`b367b02266444c0b…`).
+The adversarial (A5A) corpus was re-frozen on 5 and 6 December 2026 after fix 1 of the provenance-admission audit (see the README's "Recent work"), with digest `81a8f59d39126730134ea3268a98938be3ca567c46e09764f7511e858be45d49`, recorded in its freeze log and approved by the owner. All 102 cases keep their admission outcome. The metamorphic suite digest is unchanged (`b367b02266444c0b…`).
 
 ## Real-incident validation programme
 
@@ -52,7 +52,7 @@ scores/results/reveal: ABSENT
 
 The programme was revived on 5 December 2026 after stalling at acquisition. Governed evaluation runs on a separate branch (`eval/v2.8`), so development continues on the main line.
 
-The acquisition window under protocol v1.2.0 was formally closed on 7 December 2026. The closure is signed and dated, not backdated. A diversity assessment was recorded at the close. Not all diversity floors were met; some could not be established because the admission metadata does not record them. Shortfalls are recorded, not hidden.
+The acquisition window under protocol v1.2.0 was formally closed on 7 December 2026. The closure documents are signed and dated at the time of signing. A diversity assessment was recorded at the close. Not all diversity floors were met; some could not be established because the admission metadata does not record them. Shortfalls are recorded, not hidden.
 
 Protocol v1.3.0 has been decided and is being drafted. It needs independent review, freezing and a 14-day cooling period before the next acquisition round.
 
@@ -99,7 +99,6 @@ The current priority is to complete the real-incident validation path without ch
 - A reviewed baseline of the real-incident corpus tooling for round 3, then round 3.
 - Ship v2.9 with a command-line interface and a replay-only container.
 - One honest real-incident result.
-- Write up the ML research (synthetic data only; see the README).
 
 ## Technical review
 

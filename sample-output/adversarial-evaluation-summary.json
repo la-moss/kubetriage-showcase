@@ -4,7 +4,7 @@
   "corpus_id": "kubetriage-a5a-admission",
   "corpus_version": 1,
   "corpus_digest": "81a8f59d39126730134ea3268a98938be3ca567c46e09764f7511e858be45d49",
-  "_digest_note": "Digest as re-frozen on 6 December 2026 and recorded in the corpus freeze log. Original freeze digest: 60504978eaa046f9.... Admission outcome is unchanged for all 102 cases.",
+  "_digest_note": "Re-frozen on 5 and 6 December 2026; current digest 81a8f59d..., recorded in the corpus freeze log and approved by the owner. Original freeze digest: 60504978eaa046f9.... Admission outcome is unchanged for all 102 cases.",
   "total_cases": 102,
   "passed": 102,
   "positive_controls": 11,

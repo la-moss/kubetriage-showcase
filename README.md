@@ -217,7 +217,7 @@ Governed evaluation now runs on a separate branch, so development continues on
 the main line without touching the frozen evaluation baseline.
 
 The first acquisition window was formally closed on 7 December 2026. The
-closure was signed and dated at the time, not backdated. A diversity
+closure documents are signed and dated at the time of signing. A diversity
 assessment was recorded at the close. Not all diversity floors were met, and
 some could not be established because the admission metadata does not record
 them. Shortfalls are recorded, not hidden.
@@ -242,10 +242,10 @@ register of pre-V2 observations exists and stays sealed until V2 reveal.
   fixed with a targeted test. A further hardening item is parked until agent
   admission matters.
 - **Adversarial corpus re-frozen.** Fix 1 changed the reported violations in
-  three rejected cases, so the adversarial (A5A) corpus was re-frozen with a
-  new digest (`81a8f59d…`), recorded in its freeze log and approved by the
-  owner. All 102 cases keep their admission outcome. The metamorphic suite
-  digest is unchanged.
+  three rejected cases. The adversarial (A5A) corpus was re-frozen on 5 and
+  6 December 2026; current digest `81a8f59d…`, recorded in its freeze log
+  and approved by the owner. All 102 cases keep their admission outcome. The
+  metamorphic suite digest is unchanged.
 - **Change parked.** An earlier change, scoring classifier evidence once per
   observation key, was parked. Independent review showed three times that its
   binding claims did not hold.
@@ -267,31 +267,6 @@ register of pre-V2 observations exists and stays sealed until V2 reveal.
   V2 is not established; a sealed register of pre-V2 observations exists and
   stays sealed until V2 reveal.
 
-## Related research: flagging unfamiliar incidents (synthetic data only)
-
-A separate research repository asks whether a one-class or anomaly model can
-flag incident evidence as unfamiliar, outside the seven known classes, without
-being told what the new problem is. The flag is advisory only. It never
-diagnoses and never overrides the engine. The work was presented on
-2 December 2026 as the graduation project of the GDS AI Accelerator (Decoded).
-
-Results on synthetic reserved test rows (140 familiar, 160 unfamiliar), using a
-logistic regression leftover score (1 minus the largest class probability), run
-once:
-
-| Measure | Predicted beforehand | Result on synthetic data |
-| --- | ---: | ---: |
-| Unfamiliar rows flagged | about 123/160 | 120/160 |
-| False alarms on familiar rows | about 18/140 | 53/140 |
-| AUROC | about 0.93 | 0.79 |
-
-CNI and resource-quota cases were never flagged (0/20 each). Logistic
-regression was chosen after the test results for the frozen methods had been
-seen, so this is not a clean held-out result.
-
-Findings so far: easy wins can be giveaways; Isolation Forest scored below
-chance in development; a confidence score is not a familiarity score.
-
 ## Next
 
 - Review and freeze the revised acquisition protocol.
@@ -299,7 +274,10 @@ chance in development; a confidence score is not a familiarity score.
   round 3.
 - Ship v2.9 with a command-line interface and a replay-only container.
 - One honest real-incident result.
-- Write up the ML research.
+
+## Related work
+
+Separate research project: whether an anomaly model can flag unfamiliar incident evidence (synthetic data only).
 
 ## Architecture
 
