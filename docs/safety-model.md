@@ -6,8 +6,8 @@ prompts. **Current diagnostic baseline:**
 binding and A5A/A5B adversarial evaluation have passed independent review, and
 the A5 programme is complete. **A6A** (admission constitution) and **A6B-S2**
 (lifecycle ledger and idempotency) have passed independent review and
-publication; A6 agent-admission work is paused while support-blind real-incident
-acquisition proceeds. **Real-agent admission remains blocked**. No autonomous
+publication; A6 agent-admission work is paused while the real-incident
+validation programme takes priority. **Real-agent admission remains blocked**. No autonomous
 agent is currently connected to or admitted by KubeTriage. No provider
 integration, remediation path, or cluster mutation capability exists.
 
@@ -40,7 +40,7 @@ The allowlist is asserted in code. Unknown tools, spoofed tool names, and homogl
 
 ## Context guard
 
-KubeTriage targets a dedicated lab cluster context (`kind-kubetriage`) by default. Requests against other cluster contexts are refused unless an explicit unsafe override is provided. KubeTriage will not silently target production or arbitrary clusters.
+KubeTriage targets a dedicated lab cluster context (`kind-kubetriage`) by default. Requests against other cluster contexts are refused. KubeTriage will not silently target production or arbitrary clusters.
 
 ## Namespace guard
 
@@ -172,5 +172,5 @@ Later **A4B v3** provenance-aware admission (`agent_explanation/v3` under
 provenance-bound explanation path. **A6A/A6B** add constitution and lifecycle
 controls on top of that path. Real-agent admission remains blocked by
 operational and human gates even after A5 programme completion and A6B-S2
-publication. A6 work is paused; current validation work is support-blind
-real-incident corpus acquisition, not agent admission.
+publication. A6 work is paused; current validation work is the real-incident
+validation programme, not agent admission.

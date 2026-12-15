@@ -16,15 +16,22 @@ and a prospective blind real-incident validation programme.
 
 The implementation lives in the private repo.
 
+**As of 14 December 2026.**
+
 | Area | Status |
 | --- | --- |
-| Deterministic diagnostic engine (7 classes) | Implemented / frozen at v2.8 |
-| Controlled replay evaluation | Golden 20/20, holdout 24/24 |
-| Adversarial / metamorphic evaluation | 102/102 and 67/67 |
+| Deterministic diagnostic engine (7 classes) | Implemented / frozen at v2.8 since 5 August 2026 |
+| Controlled replay evaluation | Golden 20/20, holdout 24/24, on controlled corpora |
+| Adversarial / metamorphic evaluation | 102/102 and 67/67, on controlled corpora |
 | Exact claim → fact → evidence provenance | Implemented |
-| Support-blind real-incident acquisition | Open |
-| V2 analysis methodology | Frozen |
+| Support-blind real-incident acquisition | First window closed on 7 December 2026; next round not yet open |
+| V2 analysis methodology | Frozen (sealed 22 August 2026) |
 | V2 diagnostic execution | Not started |
+| Real-incident results | None |
+
+**These corpora were built by the project itself.** They show that KubeTriage
+does what it was designed to do. They do not show that it works on real
+incidents.
 
 ## How it works
 
@@ -135,7 +142,9 @@ review of a conclusion.
 ## Confidence
 
 Confidence is calculated from explicit evidence inputs. Diagnostic correctness
-and calibration are different claims.
+and calibration are different claims. The figures below are on controlled
+corpora. On the controlled holdout set, top-1 accuracy is 100% but confidence
+sits below accuracy: the engine is under-confident, which is why ECE is high.
 
 **Base (non-drift, 14 diagnostic sessions):**
 
@@ -172,8 +181,8 @@ Pure-support removal and mixed-information removal are distinct:
 | Adversarial | 102/102 |
 | Metamorphic | 67/67 |
 
-These results describe behaviour on governed controlled corpora. Real-incident
-performance is being evaluated separately.
+These results describe behaviour on governed controlled corpora that the
+project built itself. No real-incident results exist yet.
 
 ## Real-incident validation
 
@@ -187,18 +196,88 @@ and the blind analysis methodology are both frozen before any results are
 produced, so that neither the system nor the evaluation method can be changed
 in response to the outcome.
 
+**As of 14 December 2026.**
+
 | Stage | State |
 | --- | --- |
-| Diagnostic baseline | Frozen |
-| Analysis methodology | Frozen |
-| Real-incident acquisition | Open, under a frozen protocol |
+| Diagnostic baseline | Frozen (v2.8, 5 August 2026) |
+| Analysis methodology | Frozen (sealed 22 August 2026) |
+| Real-incident acquisition | First window formally closed on 7 December 2026; next round not yet open |
+| Diversity assessment | Recorded at the close; not all floors met, and some could not be established |
 | Ground truth | Not started |
 | Representability | Not started |
 | Evaluation cohort | Not created |
 | Evaluation execution | Not started |
 
-Frozen methodology identity: 35136 bytes, SHA-256
+Frozen methodology identity (sealed 22 August 2026): 35136 bytes, SHA-256
 `9a1f15dc0347d0bc7aecf0bf082e5029ea23e1426fd0405baf4e4a483ba5fb67`.
+
+The programme was revived on 5 December 2026 after stalling at acquisition.
+Governed evaluation now runs on a separate branch, so development continues on
+the main line without touching the frozen evaluation baseline.
+
+The first acquisition window was formally closed on 7 December 2026. The
+closure documents are signed and dated at the time of signing. A diversity
+assessment was recorded at the close. Not all diversity floors were met, and
+some could not be established because the admission metadata does not record
+them. Shortfalls are recorded, not hidden.
+
+A revised acquisition protocol has been decided and is being drafted. It needs
+independent review, a freeze and a 14-day cooling period before the next
+acquisition round. No ground truth has been written and there are no
+real-incident results.
+
+Whether v2.8 was run on real cases before V2 is not established; a sealed
+register of pre-V2 observations exists and stays sealed until V2 reveal.
+
+## Recent work (December 2026)
+
+- **Independent red-team audit and fix 1.** A separate AI reviewer audited the
+  provenance-aware admission path: how a candidate explanation is checked
+  against the sealed diagnosis. It found ways a candidate could cite evidence
+  that did not match the sealed authority. Fix 1 now binds every claim in a
+  candidate explanation to the sealed authority and its support sets, exactly
+  and in order. It was merged after four independent review rounds, including
+  mutation testing. The first three reviews failed it, and each failure was
+  fixed with a targeted test. A further hardening item is parked until agent
+  admission matters.
+- **Adversarial corpus re-frozen.** Fix 1 changed the reported violations in
+  three rejected cases. The adversarial (A5A) corpus was re-frozen on 5 and
+  6 December 2026; current digest `81a8f59d…`, recorded in its freeze log
+  and approved by the owner. All 102 cases keep their admission outcome. The
+  metamorphic suite digest is unchanged.
+- **Change parked.** An earlier change, scoring classifier evidence once per
+  observation key, was parked. Independent review showed three times that its
+  binding claims did not hold.
+- **Prediction first.** Since December 2026, every engine change has its
+  expected effect written down before the code.
+- **v2.9 fix held.** A fix for a fault found in the kind lab (one pod state
+  seen through two tools was counted as two weak facts) is ready for v2.9 but
+  held. It is logged as a known limitation of v2.8, recorded before any ground
+  truth exists.
+- **CI.** Replay jobs no longer wait on unit tests.
+- **Acquisition window closed.** The first real-incident acquisition window was
+  formally closed on 7 December 2026, with a diversity assessment (see above).
+  During the close, an agent took an administrative step reserved for the
+  owner. This process slip was reported and is logged in the decision record.
+  A reviewed code change is planned so that a closure applies to its own
+  protocol window only.
+- **Correction.** A correction was recorded on 7 December 2026 about whether
+  v2.8 had been used on real cases: whether v2.8 was run on real cases before
+  V2 is not established; a sealed register of pre-V2 observations exists and
+  stays sealed until V2 reveal.
+
+## Next
+
+- Review and freeze the revised acquisition protocol.
+- A reviewed baseline of the real-incident corpus tooling for round 3, then
+  round 3.
+- Ship v2.9 with a command-line interface and a replay-only container.
+- One honest real-incident result.
+
+## Related work
+
+Separate research project: whether an anomaly model can flag unfamiliar incident evidence (synthetic data only).
 
 ## Architecture
 
@@ -266,6 +345,9 @@ unnecessarily restrictive.
 - Seven pattern-based incident classes
 - Kubernetes-native governed evidence today
 - ECE remains above target on the current controlled holdout set
+- 16 known limitations of the frozen v2.8 engine are written down, including
+  the counting fault that the held v2.9 fix addresses
+- Real-agent admission remains blocked
 - Evaluation covers governed known attacks and declared transformations, not
   formal verification
 - No cryptographic signing or authenticity layer
